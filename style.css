@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;900&display=swap');
 
-/* Mirrors dashborad.css / permittest.css so the landing page matches the logged-in app. */
+/* Same tokens and look as dashborad.css so the homepage matches the logged-in pages. */
 :root {
     --accent-color: #8672FF;
     --base-color: white;
@@ -21,329 +21,185 @@ html {
     font-family: Poppins, "Segoe UI", sans-serif;
     font-size: 12pt;
     color: var(--text-color);
-    scroll-behavior: smooth;
 }
 
-body {
-    background: var(--base-color);
-}
-
-/* Header: same as the app header */
+/* Header: same as the dashboard header */
 .header {
     padding: 10px 14rem;
     background-color: var(--base-color);
     display: flex;
     align-items: center;
+    justify-content: space-between;
     border-bottom: 2px solid var(--text-color);
-    position: sticky;
-    top: 0;
-    z-index: 10;
 }
 
 #logo {
     font-size: 1.5rem;
     font-weight: 900;
-    white-space: nowrap;
-}
-
-.links {
-    display: flex;
-    padding-left: 50px;
-}
-
-.links a {
     color: var(--text-color);
-    text-decoration: none;
-    font-weight: 500;
-    padding: 0 12px 3px;
 }
 
-.links a:hover {
-    color: var(--accent-color);
-    transition: 100ms ease-in-out;
-}
-
-.account {
+.buttons {
     display: flex;
-    align-items: center;
-    gap: 18px;
-    margin-left: auto;
-}
-
-.login-link {
-    color: var(--text-color);
-    text-decoration: none;
-    font-weight: 500;
-    white-space: nowrap;
-}
-
-.login-link:hover {
-    color: var(--accent-color);
+    gap: 10px;
 }
 
 /* Buttons: same as the dashboard "Quick Quiz" button */
-.btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 12px 18px;
+.buttons button,
+.info button {
+    padding: 10px 18px;
     background: var(--accent-color);
     color: white;
     border: 2px solid var(--accent-color);
     font-family: inherit;
     font-weight: 600;
-    text-decoration: none;
-    white-space: nowrap;
     cursor: pointer;
     transition: color 150ms ease-in-out, background-color 150ms ease-in-out, border-color 150ms ease-in-out;
 }
 
-.btn svg {
-    width: 16px;
-    height: 16px;
-}
-
-.btn:hover {
+.buttons button:hover,
+.info button:hover {
     color: var(--text-color);
     background-color: white;
     border-color: var(--text-color);
 }
 
-.btn-ghost {
+.buttons button:last-child {
     background: white;
     color: var(--text-color);
     border-color: var(--line);
 }
 
-.btn-ghost:hover {
+.buttons button:last-child:hover {
     border-color: var(--text-color);
 }
 
-.btn:focus-visible,
-.links a:focus-visible,
-.login-link:focus-visible {
-    outline: 2px solid var(--accent-color);
-    outline-offset: 2px;
-}
-
-/* Content column: same width as the dashboard */
-.content {
-    width: calc(100% - 40px);
-    max-width: 850px;
-    margin: 35px auto;
-    display: flex;
-    flex-direction: column;
-    gap: 40px;
-}
-
-.eyebrow {
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: var(--muted);
-}
-
-.muted {
-    color: var(--muted);
-    font-size: 0.9rem;
-    line-height: 1.7;
-}
-
-.small {
-    font-size: 0.75rem;
-}
-
-.section-title {
-    font-size: 1.1rem;
-    font-weight: 600;
-    padding-bottom: 10px;
-    border-bottom: 2px solid var(--text-color);
-    margin-bottom: 18px;
-}
-
 /* Hero */
-.hero {
-    display: grid;
-    grid-template-columns: 1.1fr 1fr;
+.info {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 50px 20px;
+    display: flex;
     align-items: center;
-    gap: 36px;
-    padding-bottom: 35px;
+    gap: 3rem;
     border-bottom: 2px solid var(--text-color);
 }
 
-.hero-text {
+.info-text {
+    flex: 1 1 55%;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    align-items: flex-start;
+    gap: 15px;
 }
 
-.hero h2 {
-    font-size: 2.2rem;
+.info-text hr {
+    display: none;
+}
+
+.info-image {
+    flex: 1 1 45%;
+}
+
+.info h2 {
+    font-size: 2rem;
     font-weight: 600;
-    line-height: 1.2;
-    letter-spacing: -0.5px;
+    line-height: 1.3;
 }
 
-.hero h2 span {
+.info h3 {
+    font-size: 0.9rem;
+    font-weight: 400;
+    line-height: 1.7;
+    color: var(--muted);
+}
+
+.info span {
     color: var(--accent-color);
 }
 
-.hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 8px;
-}
-
-.hero-image img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border: 1px solid var(--line);
-    border-radius: 3px;
-}
-
-/* Stats strip: same as dashboard .stats */
-.stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    border: 1px solid var(--line);
-    border-radius: 3px;
-}
-
-.stat {
-    padding: 18px 16px;
-    border-right: 1px solid #e0ddd7;
-}
-
-.stat:last-child {
-    border-right: none;
-}
-
-.stat p {
-    font-size: 0.65rem;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: var(--muted);
-    margin-bottom: 5px;
-}
-
-.stat h1 {
-    font-size: 1.9rem;
+.info strong {
+    color: var(--text-color);
     font-weight: 600;
 }
 
-/* Offer cards */
-.offer-grid {
+.info img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* What We Offer */
+.services {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.services h1 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--text-color);
+}
+
+.services-container {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 16px;
 }
 
-.card {
+.service {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
     padding: 22px;
     border: 1px solid var(--line);
     border-radius: 3px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
     transition: border-color 150ms ease;
 }
 
-.card:hover {
+.service:hover {
     border-color: var(--text-color);
 }
 
-.card h2 {
+.service h2 {
     font-size: 1.1rem;
     font-weight: 600;
 }
 
-.card-icon {
+.service p {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: var(--muted);
+}
+
+.service-icon {
+    order: -1;
     width: 40px;
     height: 40px;
     display: flex;
     align-items: center;
     justify-content: center;
     background: var(--input-color);
-    color: var(--accent-color);
     border-radius: 3px;
-    margin-bottom: 10px;
 }
 
-.card-icon svg {
+.service-icon span {
+    display: flex;
+}
+
+.service-icon svg {
     width: 22px;
     height: 22px;
-}
-
-/* Readiness preview: same as dashboard .permit-readiness */
-.preview > .muted {
-    margin-bottom: 18px;
-}
-
-.permit-readiness {
-    padding: 22px;
-    border: 2px solid var(--text-color);
-    border-radius: 3px;
-}
-
-.permit-readiness h2 {
-    font-size: 1.1rem;
-    font-weight: 600;
-    margin-top: 5px;
-}
-
-.progress {
-    position: relative;
-    height: 9px;
-    margin-top: 28px;
-    background: #e3e1dc;
-}
-
-.progress-fill {
-    width: 72%;
-    height: 100%;
-    background: var(--accent-color);
-}
-
-.pass-marker {
-    position: absolute;
-    left: 80%;
-    top: -9px;
-    height: 27px;
-    width: 2px;
-    background: var(--text-color);
-}
-
-.progress-labels {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 10px;
-    font-size: 0.65rem;
-    color: var(--muted);
-}
-
-/* Closing CTA */
-.cta {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    padding: 22px;
-    background: var(--input-color);
-    border-radius: 3px;
-}
-
-.cta h2 {
-    font-size: 1.1rem;
-    font-weight: 600;
+    fill: var(--accent-color);
 }
 
 .footer {
-    width: calc(100% - 40px);
-    max-width: 850px;
+    max-width: 1000px;
     margin: 0 auto;
-    padding: 20px 0 35px;
+    padding: 20px 20px 35px;
     border-top: 1px solid var(--line);
     font-size: 0.75rem;
     color: var(--muted);
@@ -351,58 +207,20 @@ body {
 
 @media (max-width: 1100px) {
     .header {
-        padding: 10px 3rem;
+        padding: 10px 20px;
     }
 }
 
 @media (max-width: 750px) {
-    .header {
-        padding: 10px 16px;
-    }
-
-    .links {
-        display: none;
-    }
-
-    .hero {
-        grid-template-columns: 1fr;
-    }
-
-    .hero h2 {
-        font-size: 1.7rem;
-    }
-
-    .offer-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .cta {
+    .info {
         flex-direction: column;
-        align-items: flex-start;
     }
-}
 
-@media (max-width: 450px) {
-    .stats {
+    .info h2 {
+        font-size: 1.6rem;
+    }
+
+    .services-container {
         grid-template-columns: 1fr;
-    }
-
-    .stat {
-        border-right: none;
-        border-bottom: 1px solid #e0ddd7;
-    }
-
-    .stat:last-child {
-        border-bottom: none;
-    }
-
-    .login-link {
-        display: none;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
     }
 }
