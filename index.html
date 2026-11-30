@@ -8,57 +8,105 @@
 </head>
 <body>
     <div class="wrapper">
-        <div class="header">
+        <header class="header">
             <h1 id="logo">DriveReady</h1>
-            
-            <div class="buttons">
-                <button onclick="window.location.href='signup.html'">Sign Up</button>
-                <button onclick="window.location.href='login.html'">Log In</button>
-            </div>
-        </div>
-        <div class="info">
-            <div class="info-text">
-                <hr>
-                <h2>Get <span>Personalized</span> Training<br> Based on Your <span>States</span> Handbook and Laws. <br> Simply <span>Sign Up</span> Today!</h2>
-                <h3>Over <strong>40% </strong>of test takers <span>fail</span> the written test on their <span>first</span> attempt. <br> We'll help that number <strong>decrease!</strong></h3>
-                <button onclick="window.location.href='signup.html'">Get Started</button>
-            </div>
 
-            <div class="info-image">
-                <img src="assets/driver-hero.png" alt="Car on a road with a driving practice test interface">
-            </div>
-        </div>
-        <div class="services">
-    <h1>What We Offer</h1>
+            <nav class="links">
+                <a href="#offer">What We Offer</a>
+                <a href="#preview">Dashboard</a>
+            </nav>
 
-    <div class="services-container">
-        <div class="service">
-            <h2>Written Test Prep</h2>
-            <p>
-                Prepare for your permit test with practice questions
-                covering essential driving knowledge and road rules.
-            </p>
-            <div class="service-icon">
-                <span><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h560q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H200Zm80-160h280v-80H280v80Zm0-160h400v-80H280v80Zm0-160h400v-80H280v80Z"/></svg></span>
+            <div class="account">
+                <a class="login-link" href="login.html">Log In</a>
+                <a class="btn" href="signup.html">Sign Up</a>
             </div>
-        </div>
+        </header>
 
-        <div class="service">
-            <h2>Handbook Test Prep</h2>
-            <p>
-                Study the rules, regulations, and road signs specific
-                to your state's official driver's handbook.
-            </p>
-            <div class="service-icon">
-                    <span><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="M270-80q-45 0-77.5-30.5T160-186v-558q0-38 23.5-68t61.5-38l395-78v640l-379 76q-9 2-15 9.5t-6 16.5q0 11 9 18.5t21 7.5h450v-640h80v720H270Zm10-217 80-16v-478l-80 16v478Z"/></svg></span>
-            </div>
-        </div>
-    </div>
-</div>
+        <main class="content">
+            <section class="hero">
+                <div class="hero-text">
+                    <p class="eyebrow">Permit Test Prep · All 50 States + DC</p>
+                    <h2>Personalized training built on <span>your state's</span> handbook and laws.</h2>
+                    <p class="muted">Over 40% of test takers fail the written test on their first attempt. We'll help that number go down.</p>
 
-        <div class="footer">
+                    <div class="hero-actions">
+                        <a class="btn" href="signup.html">Get Started<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg></a>
+                        <a class="btn btn-ghost" href="login.html">I have an account</a>
+                    </div>
+                </div>
+
+                <div class="hero-image">
+                    <img src="assets/driver-hero.png" alt="Car on a road with a driving practice test interface">
+                </div>
+            </section>
+
+            <section class="stats">
+                <div class="stat">
+                    <p>First-Try Fail Rate</p>
+                    <h1>40%+</h1>
+                </div>
+                <div class="stat">
+                    <p>Handbooks Covered</p>
+                    <h1>51</h1>
+                </div>
+                <div class="stat">
+                    <p>Common Pass Mark</p>
+                    <h1>80%</h1>
+                </div>
+            </section>
+
+            <section class="offer" id="offer">
+                <h1 class="section-title">What We Offer</h1>
+
+                <div class="offer-grid">
+                    <div class="card">
+                        <div class="card-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h560q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H200Zm80-160h280v-80H280v80Zm0-160h400v-80H280v80Zm0-160h400v-80H280v80Z"/></svg></div>
+                        <p class="eyebrow">Practice</p>
+                        <h2>Written Test Prep</h2>
+                        <p class="muted">Practice questions covering essential driving knowledge and road rules, scored against your state's pass mark.</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M270-80q-45 0-77.5-30.5T160-186v-558q0-38 23.5-68t61.5-38l395-78v640l-379 76q-9 2-15 9.5t-6 16.5q0 11 9 18.5t21 7.5h450v-640h80v720H270Zm10-217 80-16v-478l-80 16v478Z"/></svg></div>
+                        <p class="eyebrow">Study</p>
+                        <h2>Handbook Test Prep</h2>
+                        <p class="muted">Study the rules, regulations, and road signs from your state's official driver's handbook.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="preview" id="preview">
+                <h1 class="section-title">Track Your Readiness</h1>
+                <p class="muted">Every quiz feeds your dashboard, so you know when you're ready to book the real test.</p>
+
+                <div class="permit-readiness">
+                    <p class="eyebrow">Permit Readiness · Example</p>
+                    <h2>Almost there. A few more quizzes.</h2>
+                    <p class="muted small">Your average is close to the pass mark.</p>
+
+                    <div class="progress">
+                        <div class="progress-fill"></div>
+                        <div class="pass-marker"></div>
+                    </div>
+                    <div class="progress-labels">
+                        <span>72%</span>
+                        <span>Pass mark 80%</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="cta">
+                <div>
+                    <h2>Ready to pass on your first try?</h2>
+                    <p class="muted">Pick your state and take your first quiz in minutes.</p>
+                </div>
+                <a class="btn" href="signup.html">Sign Up<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg></a>
+            </section>
+        </main>
+
+        <footer class="footer">
             <p>© 2026 DriveReady. All rights reserved.</p>
-        </div>
+        </footer>
     </div>
 </body>
 </html>
