@@ -55,13 +55,17 @@ export default async function handler(req, res) {
         const user = await getUser(req);
         const { path, stateName, questionCount, title, fileName } = req.body || {};
 
-        if (typeof path !== "string" || !path.startsWith(`${user.id}/`)) {
+        // exact shape the app uploads, so nothing like "../" can reach someone else's folder
+        if (typeof path !== "string" || path.length > 120 || !/^[a-z0-9]+\.pdf$/.test(path.slice(user.id.length + 1)) || !path.startsWith(`${user.id}/`)) {
             throw fail(400, "That handbook upload wasn't found. Try again.");
         }
 
         const { data: pdf, error } = await user.supabase.storage.from("handbooks").download(path);
         if (error) {
             throw fail(400, "The server couldn't read the uploaded handbook. Try again.");
+        }
+        if (pdf.size > 50 * 1024 * 1024) {
+            throw fail(413, "That PDF is over 50 MB.");
         }
 
         const test = await generateTest(pdf, {
