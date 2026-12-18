@@ -3,62 +3,139 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
-    <title>DriveReady | Home</title>
+    <meta name="description" content="Practice permit tests written from your own state's driver handbook.">
+    <link rel="stylesheet" href="style.css?v=2">
+    <script src="states.js" defer></script>
+    <script src="home.js" defer></script>
+    <title>DriveReady | Pass your permit test</title>
 </head>
 <body>
-    <div class="wrapper">
-        <div class="header">
-            <h1 id="logo">DriveReady</h1>
-            
-            <div class="buttons">
-                <button onclick="window.location.href='signup.html'">Sign Up</button>
-                <button onclick="window.location.href='login.html'">Log In</button>
-            </div>
-        </div>
-        <div class="info">
-            <div class="info-text">
-                <hr>
-                <h2>Get <span>Personalized</span> Training<br> Based on Your <span>States</span> Handbook and Laws. <br> Simply <span>Sign Up</span> Today!</h2>
-                <h3>Over <strong>40% </strong>of test takers <span>fail</span> the written test on their <span>first</span> attempt. <br> We'll help that number <strong>decrease!</strong></h3>
-                <button onclick="window.location.href='signup.html'">Get Started</button>
+    <header class="header">
+        <a href="index.html" class="logo">DriveReady</a>
+        <nav class="nav">
+            <a href="#how">How it works</a>
+            <a href="#states">States</a>
+            <a href="login.html">Log In</a>
+            <a href="signup.html" class="btn small">Sign Up</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-text">
+                <h1>Pass your permit test <span>the first time.</span></h1>
+                <p class="lead">Upload your state's driver handbook and DriveReady writes a practice test from it, with the handbook page for every answer.</p>
+                <div class="hero-buttons">
+                    <a href="signup.html" class="btn">Start practicing</a>
+                    <a href="#how" class="btn ghost">How it works</a>
+                </div>
+                <p class="fact"><strong>40%+</strong> of people fail the written test on their first try.</p>
             </div>
 
-            <div class="info-image">
-                <img src="assets/driver-hero.png" alt="Car on a road with a driving practice test interface">
+            <div class="sample" id="sample">
+                <div class="sample-top">
+                    <span>Try one</span>
+                    <span id="sample-count">1 / 3</span>
+                </div>
+                <h2 id="sample-question"></h2>
+                <div class="choices" id="sample-choices"></div>
+                <p class="why" id="sample-why"></p>
+                <button type="button" class="next" id="sample-next" hidden>Next question</button>
             </div>
-        </div>
-        <div class="services">
-    <h1>What We Offer</h1>
+        </section>
 
-    <div class="services-container">
-        <div class="service">
-            <h2>Written Test Prep</h2>
-            <p>
-                Prepare for your permit test with practice questions
-                covering essential driving knowledge and road rules.
-            </p>
-            <div class="service-icon">
-                <span><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h560q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H200Zm80-160h280v-80H280v80Zm0-160h400v-80H280v80Zm0-160h400v-80H280v80Z"/></svg></span>
+        <div class="road" aria-hidden="true">
+            <div class="lane"></div>
+            <svg class="car" viewBox="0 0 120 50">
+                <path d="M8 34c0-6 4-9 10-10l14-3 14-11c3-2 6-3 10-3h22c4 0 7 1 10 4l10 10 12 2c4 1 6 4 6 8v7c0 2-2 4-4 4H12c-2 0-4-2-4-4z" fill="#FFC21A"/>
+                <path d="M50 12h14v10H38zM68 12h14l9 10H68z" fill="#16181D" opacity=".85"/>
+                <g class="wheel"><circle cx="32" cy="42" r="8" fill="#16181D"/><path d="M32 36v12M26 42h12" stroke="#5c5f66" stroke-width="2"/></g>
+                <g class="wheel"><circle cx="92" cy="42" r="8" fill="#16181D"/><path d="M92 36v12M86 42h12" stroke="#5c5f66" stroke-width="2"/></g>
+            </svg>
+        </div>
+
+        <section class="how" id="how">
+            <h2>Three steps to test day</h2>
+
+            <div class="steps">
+                <div class="step">
+                    <span class="sign">1</span>
+                    <h3>Pick your state</h3>
+                    <p>Every state plus DC, with its real question count and pass mark.</p>
+                    <div class="mock mock-states">
+                        <span>CA</span><span>CO</span><span>FL</span><span>NY</span><span>TX</span><span>WA</span>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="sign">2</span>
+                    <h3>Upload the handbook</h3>
+                    <p>Drop in the official PDF from your DMV. It stays saved in your browser.</p>
+                    <div class="mock mock-file">
+                        <strong>Colorado Driver Handbook.pdf</strong>
+                        <span>4.2 MB</span>
+                        <div class="bar"><div></div></div>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="sign">3</span>
+                    <h3>Practice until you pass</h3>
+                    <p>Questions come straight from your handbook. Miss one and it shows you the page.</p>
+                    <div class="mock mock-answer">
+                        <span class="tick"></span>
+                        <div>
+                            <strong>Correct</strong>
+                            <span>Handbook page 34</span>
+                        </div>
+                    </div>
+                </div>
             </div>
-        </div>
+        </section>
 
-        <div class="service">
-            <h2>Handbook Test Prep</h2>
-            <p>
-                Study the rules, regulations, and road signs specific
-                to your state's official driver's handbook.
-            </p>
-            <div class="service-icon">
-                    <span><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="M270-80q-45 0-77.5-30.5T160-186v-558q0-38 23.5-68t61.5-38l395-78v640l-379 76q-9 2-15 9.5t-6 16.5q0 11 9 18.5t21 7.5h450v-640h80v720H270Zm10-217 80-16v-478l-80 16v478Z"/></svg></span>
+        <section class="ready">
+            <div class="ready-text">
+                <h2>Know when you're actually ready</h2>
+                <p>Your dashboard averages your last three quizzes against your state's pass mark. When the bar crosses the line, you're ready to book the test.</p>
+                <a href="signup.html" class="btn">Make an account</a>
             </div>
-        </div>
-    </div>
-</div>
 
-        <div class="footer">
-            <p>© 2026 DriveReady. All rights reserved.</p>
-        </div>
-    </div>
+            <div class="panel" id="panel">
+                <div class="panel-stats">
+                    <div><span>Quizzes</span><strong>12</strong></div>
+                    <div><span>Best</span><strong>96%</strong></div>
+                    <div><span>Average</span><strong>84%</strong></div>
+                    <div><span>Pass rate</span><strong>75%</strong></div>
+                </div>
+                <p class="panel-title">You're passing consistently.</p>
+                <div class="meter">
+                    <div class="fill"></div>
+                    <div class="line"></div>
+                </div>
+                <div class="meter-labels">
+                    <span>84%</span>
+                    <span>Pass mark 80%</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="states" id="states">
+            <div class="states-head">
+                <h2>Every state, plus DC</h2>
+                <p>The test is different everywhere. Hover a state to see what you're up against.</p>
+            </div>
+            <div class="state-grid" id="state-grid"></div>
+        </section>
+
+        <section class="cta">
+            <h2>Your permit is one test away.</h2>
+            <a href="signup.html" class="btn">Start practicing</a>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <span>DriveReady</span>
+        <span>Built for the Congressional App Challenge</span>
+    </footer>
 </body>
 </html>
