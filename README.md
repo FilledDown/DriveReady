@@ -1,79 +1,47 @@
 # DriveReady
 
-DriveReady is a browser-based study app for people preparing for a U.S. learner's permit test. Users can take a general road-rules quiz or upload a state driver's handbook PDF and generate a practice test based on its contents.
+A study site for the US learner's permit test. You can take a general road rules quiz, or upload your state's driver handbook PDF and get a practice test written from it, with the handbook page cited for every answer. I made it for the Congressional App Challenge.
 
-## Features
+Live at https://driveready-lac.vercel.app
 
-- Sign up and log in with Supabase.
-- Find state-specific permit-test question counts and passing marks.
-- Upload and keep handbook PDFs in the browser, then generate multiple-choice questions and explanations with Google Gemini.
-- Take and retake quizzes, review answers, and see handbook page references when available.
-- Track quiz scores, pass rate, and recent attempts on a personal dashboard.
+You sign up with Supabase, pick your state (it knows each state's question count and passing score), and a dashboard tracks your scores and pass rate over time. Handbooks, generated tests and quiz attempts stay in your browser in IndexedDB. The handbook PDF only goes up to Supabase Storage long enough for Gemini to write questions from it.
 
-Handbooks, generated tests, and quiz attempts are stored in the signed-in user's browser using IndexedDB. Handbook PDFs are temporarily uploaded to Supabase Storage for test generation. An internet connection is required for authentication and AI-generated tests.
+It's plain HTML, CSS and JavaScript with one Vercel function (`api/generate-test.js`) that calls Google Gemini.
 
-## Tech
+## Running it locally
 
-- HTML, CSS, and browser JavaScript
-- Supabase Auth and Storage
-- Vercel serverless function (`api/generate-test.js`)
-- Google Gemini API (`@google/genai`)
+You need Node, a Gemini API key and a Supabase project. Put the key in `.env.local`:
 
-## Run locally
+```
+GEMINI_API_KEY=your_key_here
+```
 
-### Requirements
+then:
 
-- Node.js and npm
-- A Google Gemini API key
-- Access to a Supabase project configured for the app
-- Vercel CLI (run through `npx` below)
+```
+npm install
+npx vercel dev
+```
 
-1. Install the project dependencies:
+and open the URL it prints, usually http://localhost:3000. Opening the HTML files straight from disk won't work because the test generator is an API route. The first run of `vercel dev` asks you to log in and link a project.
 
-   ```sh
-   npm install
-   ```
+## Supabase
 
-2. Create a `.env.local` file in the project root and add your Gemini API key:
+The project URL and anon key are in `supabaseClient.js` and `ai.js`, so change both if you point it at your own project. Turn on email and password sign-in and make a private Storage bucket called `handbooks`. Its policies should only let a signed-in user read and write files in their own user ID folder, since uploads go to `<user-id>/<random-name>.pdf`. The API also checks the path belongs to whoever's asking and rejects anything else, and PDFs over 50 MB. Never put the service role key in browser code.
 
-   ```text
-   GEMINI_API_KEY=your_gemini_api_key
-   ```
+## Deploying
 
-   Keep this key private. `.env.local` is ignored by Git and the key is used only by the server-side API function.
+Deploy to Vercel and set `GEMINI_API_KEY` in the project settings. `vercel.json` gives the test generator up to 300 seconds and sets the security headers.
 
-3. Start the app with Vercel's local development server:
+## Files
 
-   ```sh
-   npx vercel dev
-   ```
-
-   On first run, Vercel may ask you to sign in and link or create a Vercel project. Open the local URL it prints (typically `http://localhost:3000`).
-
-Do not open the HTML files directly from disk: the app needs a local web server for its `/api/generate-test` endpoint.
-
-## Supabase setup
-
-The Supabase project URL and public anon key are currently configured in `supabaseClient.js` and `ai.js`. To use a different Supabase project, update both files. Enable the authentication method you intend to use (the app currently uses email and password), and create a private Storage bucket named `handbooks`.
-
-Configure Storage policies to allow authenticated users to upload and download only objects in their own user-ID folder. The app stores uploaded files under `<user-id>/<generated-file-name>.pdf` and the API checks that the requested file belongs to the authenticated user. Never put a Supabase service-role key in browser code.
-
-## Deploy
-
-The project is configured for Vercel. Deploy it as a Vercel project and set `GEMINI_API_KEY` in the project's environment variables. The Supabase project must also be configured as described above. The `api/generate-test.js` function has a 300-second maximum duration configured in `vercel.json`.
-
-or just visit the site on `https://driveready-lac.vercel.app/`
-
-## Project layout
-
-| Path | Purpose |
+| | |
 | --- | --- |
-| `index.html` | Landing page |
-| `signup.html`, `login.html` | Authentication pages |
-| `dashboard.html` | Account dashboard and quiz history |
-| `permitest.html` | State selection |
-| `handbook.html` | State handbook upload and generated-test list |
-| `quiz.html` | General and handbook-based quizzes |
-| `api/generate-test.js` | Authenticated server-side Gemini test generation |
-| `states.js`, `storage.js`, `account.js` | State data, IndexedDB helpers, and account handling |
-| `*.css` | Page styles |
+| `index.html` | home page |
+| `signup.html`, `login.html` | accounts |
+| `dashboard.html` | scores and quiz history |
+| `permitest.html` | pick your state |
+| `handbook.html` | upload a handbook, see its generated tests |
+| `quiz.html` | the quizzes |
+| `api/generate-test.js` | the Gemini call, signed-in users only |
+| `states.js`, `storage.js`, `account.js` | state data, IndexedDB, accounts |
