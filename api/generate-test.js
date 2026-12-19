@@ -37,6 +37,11 @@ function fail(status, message) {
     return error;
 }
 
+// uploads land at <user id>/<random name>.pdf, so anything else is someone poking at another user's files
+export function isOwnUpload(path, userId) {
+    return typeof path === "string" && path.length <= 120 && path.startsWith(`${userId}/`) && /^[a-z0-9]+\.pdf$/.test(path.slice(userId.length + 1));
+}
+
 function isValidQuestion(question) {
     return question.question &&
         Array.isArray(question.choices) &&
@@ -56,7 +61,7 @@ export default async function handler(req, res) {
         const { path, stateName, questionCount, title, fileName } = req.body || {};
 
         // exact shape the app uploads, so nothing like "../" can reach someone else's folder
-        if (typeof path !== "string" || path.length > 120 || !/^[a-z0-9]+\.pdf$/.test(path.slice(user.id.length + 1)) || !path.startsWith(`${user.id}/`)) {
+        if (!isOwnUpload(path, user.id)) {
             throw fail(400, "That handbook upload wasn't found. Try again.");
         }
 
