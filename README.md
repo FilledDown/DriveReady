@@ -8,8 +8,7 @@ You sign up with Supabase, pick your state (it knows each state's question count
 
 It's plain HTML, CSS and JavaScript with one Vercel function (`api/generate-test.js`) that calls Google Gemini.
 
-## Running it locally
-
+### running it locally
 You need Node, a Gemini API key and a Supabase project. Put the key in `.env.local`:
 
 ```
@@ -25,16 +24,13 @@ npx vercel dev
 
 and open the URL it prints, usually http://localhost:3000. Opening the HTML files straight from disk won't work because the test generator is an API route. The first run of `vercel dev` asks you to log in and link a project.
 
-## Supabase
-
+### supabase
 The project URL and anon key are in `supabaseClient.js` and `ai.js`, so change both if you point it at your own project. Turn on email and password sign-in and make a private Storage bucket called `handbooks`. Its policies should only let a signed-in user read and write files in their own user ID folder, since uploads go to `<user-id>/<random-name>.pdf`. The API also checks the path belongs to whoever's asking and rejects anything else, and PDFs over 50 MB. Never put the service role key in browser code.
 
-## Deploying
-
+### deploying
 Deploy to Vercel and set `GEMINI_API_KEY` in the project settings. `vercel.json` gives the test generator up to 300 seconds and sets the security headers.
 
-## Files
-
+### files
 | | |
 | --- | --- |
 | `index.html` | home page |
