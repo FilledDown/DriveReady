@@ -1,7 +1,5 @@
 # DriveReady
 
-A study site for the US learner's permit test. You can take a general road rules quiz, or upload your state's driver handbook PDF and get a practice test written from it, with the handbook page cited for every answer. I made it for the Congressional App Challenge.
-
 Live at https://driveready-lac.vercel.app
 
 You sign up with Supabase, pick your state (it knows each state's question count and passing score), and a dashboard tracks your scores and pass rate over time. Handbooks, generated tests and quiz attempts stay in your browser in IndexedDB. The handbook PDF only goes up to Supabase Storage long enough for Gemini to write questions from it.
@@ -12,7 +10,7 @@ It's plain HTML, CSS and JavaScript with one Vercel function (`api/generate-test
 You need Node, a Gemini API key and a Supabase project. Put the key in `.env.local`:
 
 ```
-GEMINI_API_KEY=your_key_here
+GEMINI_API_KEY=your_key
 ```
 
 then:
@@ -41,3 +39,5 @@ Deploy to Vercel and set `GEMINI_API_KEY` in the project settings. `vercel.json`
 | `quiz.html` | the quizzes |
 | `api/generate-test.js` | the Gemini call, signed-in users only |
 | `states.js`, `storage.js`, `account.js` | state data, IndexedDB, accounts |
+
+For Congressional App Challenge Colorado
